@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream Weiterleitung</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    .warning {
+      background-color: #ffe4e1;
+      padding: 20px;
+      border-radius: 10px;
+      color: #a00;
+      font-size: 1.2em;
+    }
+    .button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="content">
+    <p>Lade...</p>
+  </div>
+
+  <script>
+    const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+    const isFacebookBrowser = /FBAN|FBAV/i.test(userAgent);
+
+    const streamURL = "https://www.youtube.com/watch?v=Vru4FiuRWV4"; // <--- Hier deinen echten Link einfügen
+
+    const contentDiv = document.getElementById("content");
+
+    if (isFacebookBrowser) {
+      contentDiv.innerHTML = `
+        <div class="warning">
+          ⚠️ Du öffnest diesen Link in der Facebook-App. Die Videoqualität ist dort reduziert.<br><br>
+          Bitte öffne den Link in einem externen Browser (z. B. Chrome oder Safari) für beste Qualität.
+          <br><br>
+          <button class="button" onclick="copyLink()">🔗 Link kopieren</button>
+        </div>
+      `;
+    } else {
+      // Automatische Weiterleitung, wenn NICHT in Facebook
+      window.location.href = streamURL;
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(streamURL).then(() => {
+        alert("✅ Link kopiert! Jetzt in deinem Browser einfügen.");
+      });
+    }
+  </script>
+</body>
+</html>
